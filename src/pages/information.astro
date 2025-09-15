@@ -1,15 +1,217 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Footer from "../components/Footer.astro";
+import SimpleFooter from "../components/SimpleFooter.astro";
 ---
 
 <html lang="da">
   <head>
     <meta charset="utf-8" />
-    <title>Footer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Information · CRTV.ESC</title>
   </head>
   <body>
+    <main class="wrap">
+      <header>
+        <h1>Information</h1>
+        <p class="lede">
+          This page provides a full overview of CRTV.ESC: our background,
+          values, working methods, and policies. It is intended as a
+          transparent and reliable resource for anyone who wants to
+          understand who we are and how we operate.
+        </p>
+        <nav class="toc" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#locations">Locations</a>
+          <a href="#jobs">Jobs</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#terms">Terms</a>
+          <a href="#help">Help</a>
+        </nav>
+      </header>
 
-    <Footer />
+      <section id="about" class="block">
+        <h2>About</h2>
+        <p>
+          <strong>CRTV.ESC</strong> is a creative initiative founded by Group 12.
+          Our work explores the intersection of design, culture, and interaction.
+          We believe in clear, editorial storytelling combined with functional,
+          user-centered design. The project started as part of a study program
+          and has since evolved into a platform for experimentation and dialogue.
+        </p>
+        <p>
+          Our mission is to create meaningful digital spaces that feel accessible,
+          trustworthy, and inspiring. Instead of producing endless content, we
+          focus on clarity and depth - tools and insights that genuinely help our
+          audience navigate culture and creativity.
+        </p>
+        <h3>Core Values</h3>
+        <ul>
+          <li><strong>Transparency:</strong> Clear communication of purpose and process.</li>
+          <li><strong>Quality:</strong> Prioritising precision, research, and thoughtful design.</li>
+          <li><strong>Community:</strong> Building spaces where people can connect and share.</li>
+        </ul>
+      </section>
+
+      <section id="locations" class="block">
+        <h2>Locations</h2>
+        <p>
+          CRTV.ESC is based in Copenhagen, Denmark. From here, we work in a hybrid
+          structure — partly on campus, partly remote, and occasionally in
+          collaborative studios. This flexibility allows us to adapt to each
+          project’s needs, whether it requires intense workshop days or quiet
+          individual research.
+        </p>
+        <p>
+          While our roots are in Copenhagen, we engage with a wider European
+          context. Many of our references and inspirations come from cultural
+          movements, design scenes, and communities across the continent.
+        </p>
+      </section>
+
+      <section id="jobs" class="block">
+        <h2>Jobs</h2>
+        <p>
+          CRTV.ESC does not currently offer formal employment opportunities.
+          However, we actively collaborate with students, freelancers, and
+          professionals on specific projects. Collaboration is central to our
+          process, as it allows us to bring in new perspectives and
+          cross-disciplinary knowledge.
+        </p>
+        <h3>Collaborations</h3>
+        <p>
+          If you work in editorial design, digital storytelling, motion graphics,
+          or front-end development, we would love to hear from you. We are open
+          to project-based contributions, guest inputs, and experimental
+          partnerships.
+        </p>
+      </section>
+
+      <section id="privacy" class="block">
+        <h2>Privacy</h2>
+        <p>
+          We respect your privacy. Our site collects only the data that is strictly
+          necessary for basic functionality and simple analytics. We do not sell or
+          misuse personal information, and we avoid invasive tracking technologies.
+        </p>
+        <p>
+          Any information we gather is used solely to improve user experience,
+          monitor performance, and ensure accessibility. Visitors can opt out of
+          analytics using browser tools, and we are committed to responding
+          promptly to any requests regarding stored data.
+        </p>
+      </section>
+
+      <section id="terms" class="block">
+        <h2>Terms</h2>
+        <p>
+          The content on this website is made available “as is” and is intended
+          primarily for educational, cultural, and creative purposes. You are
+          welcome to reference or share our material, provided that you credit
+          “CRTV.ESC / Group 12” clearly.
+        </p>
+        <p>
+          Commercial use, resale, or misrepresentation of our work is not
+          permitted. We cannot be held responsible for losses or damages
+          resulting from the use of our prototypes, code snippets, or design
+          experiments. Please evaluate carefully before reusing any part of our
+          output in your own projects.
+        </p>
+      </section>
+
+      <section id="help" class="block">
+        <h2>Help</h2>
+        <p>
+          Do you have questions about navigating the site, our sources, or our
+          methods? This section provides quick answers. If you cannot find what
+          you need here, you are welcome to contact us directly.
+        </p>
+        <h3>Frequently Asked Questions</h3>
+        <ul>
+          <li><strong>Can I use your code?</strong> Yes, for learning and
+            inspiration, with proper credit.</li>
+          <li><strong>How do I report an error?</strong> Send us a short
+            description of the issue, steps to reproduce it, and a screenshot.</li>
+          <li><strong>Why a creative platform?</strong> Because we believe that
+            young creatives need spaces that combine inspiration, community, and
+            practical tools — not just static guides.</li>
+        </ul>
+      </section>
+    </main>
+
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #fff;
+        color: #141414;
+        line-height: 1.6;
+      }
+
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 48px 20px 72px;
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        line-height: 1.2;
+      }
+
+      h2 {
+        margin: 34px 0 10px;
+        line-height: 1.3;
+      }
+
+      h3 {
+        margin: 18px 0 6px;
+        font-size: 1rem;
+      }
+
+      p {
+        margin: 0 0 14px;
+      }
+
+      ul {
+        margin: 0 0 14px;
+        padding-left: 18px;
+      }
+
+      .lede {
+        font-size: 1.05rem;
+        max-width: 65ch;
+      }
+
+      .toc {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); 
+  gap: 0;                                
+  padding-top: 20px;
+  padding-bottom: 20px;
+  margin-top: 24px;
+  border-top: 1px solid #eaeaea;
+}
+
+.toc a {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  padding: 10px 0;                        
+  border: 1px solid #eaeaea;
+  border-radius: 999px;
+}
+
+      .toc a:hover {
+        text-decoration: underline;
+      }
+
+      .block {
+        padding: 28px 0;
+        border-top: 1px solid #eaeaea;
+      }
+    </style>
+    <SimpleFooter />
+
   </body>
 </html>

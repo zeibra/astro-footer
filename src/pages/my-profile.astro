@@ -1,0 +1,229 @@
+
+---
+import Footer from "../components/Footer.astro"
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Profile</title>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="pagehead">
+        <h1>My Profile · CRTV.ESC</h1>
+        <p class="lede">Manage your account information, security and preferences.</p>
+
+        <nav class="tabs" aria-label="Profile sections">
+          <a href="#account" class="tab">Account</a>
+          <a href="#security" class="tab">Security</a>
+          <a href="#preferences" class="tab">Preferences</a>
+        </nav>
+      </header>
+
+      <form action="/my-profile" method="post" enctype="multipart/form-data">
+        <div class="grid">
+          <aside class="card profile">
+            <div class="avatar">
+              <img src="/public/img/ek_logo.png" alt="Profile picture, EK logo" />
+            </div>
+
+            <div class="summary">
+              <div class="row">
+                <span class="label">Username</span>
+                <span class="value">@gruppe12</span>
+              </div>
+              <div class="row">
+                <span class="label">Email</span>
+                <span class="value">gruppe12@stud.ek.dk</span>
+              </div>
+              <div class="row">
+                <span class="label">Member since</span>
+                <span class="value">2025</span>
+              </div>
+            </div>
+
+            <div class="upload">
+              <label for="avatar">Change profile picture</label>
+              <input id="avatar" name="avatar" type="file" accept="image/*" />
+              <p class="help">JPG/PNG up to 5 MB. Square images look best.</p>
+            </div>
+          </aside>
+
+          <section class="stack">
+            <section id="account" class="card">
+              <h2>Account</h2>
+
+              <div class="fields">
+                <div class="field">
+                  <label for="username">Username</label>
+                  <input id="username" name="gruppe12" type="text" autocomplete="username" placeholder="gruppe12" />
+                </div>
+
+                <div class="field">
+                  <label for="fullname">Full name</label>
+                  <input id="fullname" name="fullname" type="text" placeholder="Avi, Diego & Zena" />
+                </div>
+
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" placeholder="gruppe12@ek.stud.dk" />
+                </div>
+
+                <div class="field">
+                  <label for="website">Website (optional)</label>
+                  <input id="website" name="website" type="url" placeholder="hhttps://mit.kea.dk/ek" />
+                </div>
+
+                <div class="field">
+                  <label for="bio">Bio</label>
+                  <textarea id="bio" name="bio" rows="4" placeholder="Inspire to inspire<3"></textarea>
+                </div>
+              </div>
+            </section>
+
+            <!-- Security -->
+            <section id="security" class="card">
+              <h2>Security</h2>
+              <div class="fields">
+                <div class="field">
+                  <label for="current-password">Current password</label>
+                  <input id="current-password" name="current_password" type="password" autocomplete="current-password" placeholder="**********" />
+                </div>
+                <div class="field">
+                  <label for="new-password">New password</label>
+                  <input id="new-password" name="new_password" type="password" autocomplete="new-password" />
+                </div>
+                <div class="field">
+                  <label for="confirm-password">Confirm new password</label>
+                  <input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" />
+                </div>
+                <p class="help">Use at least 10 characters with a mix of letters, numbers and symbols.</p>
+              </div>
+            </section>
+
+            <!-- Preferences -->
+            <section id="preferences" class="card">
+              <h2>Preferences</h2>
+              <div class="fields">
+                <div class="field inline">
+                  <input id="public" name="public_profile" type="checkbox" />
+                  <label for="public">Public profile</label>
+                </div>
+
+                <div class="field inline">
+                  <input id="email-updates" name="email_updates" type="checkbox" />
+                  <label for="email-updates">Email me occasional updates</label>
+                </div>
+
+                
+            </section>
+
+            <!-- Actions -->
+            <div class="actions">
+              <button class="btn primary" type="submit">Save changes</button>
+              <button class="btn" type="reset">Reset</button>
+            </div>
+          </section>
+        </div>
+      </form>
+    </main>
+
+   
+    <Footer />
+
+
+    <style>
+      body{ margin:0; font-family: Arial, sans-serif; background:#fff; color:#141414; line-height:1.6; }
+      img{ max-width:100%; display:block }
+
+      .wrap{ max-width:1100px; margin:0 auto; padding:40px 20px 80px; }
+      .pagehead h1{ margin:0 0 6px; line-height:1.2 }
+      .lede{ margin:0 0 16px; color:#555 }
+
+      .tabs{
+        display:flex; gap:16px; padding-top:16px; margin-top:12px; border-top:1px solid #eaeaea;
+      }
+      .tab{
+        text-decoration:none; color:#141414; padding:8px 12px; border:1px solid #eaeaea; border-radius:999px;
+      }
+      .tab:hover{ text-decoration:underline }
+
+      .grid{
+        display:grid; grid-template-columns: 320px 1fr; gap:24px; align-items:start; margin-top:20px;
+      }
+      @media (max-width: 900px){
+        .grid{ grid-template-columns: 1fr; }
+      }
+      .card{
+  border:1px solid #eaeaea;
+  border-radius:20px;    
+  padding:25px 25px 25px; 
+  background:#fff;
+}
+      .stack > .card + .card{ margin-top:20px; }
+
+      /* Profile summary (left column) */
+      .profile .avatar{
+  width:140px; height:140px; border-radius:50%; overflow:hidden;
+  margin:-10px auto 20px;   
+  border:1px solid #eaeaea; background:#f6f6f6;
+}
+.profile .avatar img{ width:960%; height:96%; object-fit: cover; }
+      
+      .summary{ border-top:1px solid #eaeaea; margin-top:12px; padding-top:12px; }
+      .row{ display:flex; justify-content:space-between; gap:12px; padding:6px 0; }
+      .label{ color:#666 }
+      .value{ font-weight:600 }
+      .upload{ border-top:1px solid #eaeaea; margin-top:12px; padding-top:12px; }
+      .upload label{ display:block; font-weight:600; margin-bottom:6px; }
+      .help{ font-size:.6rem; color:#666; margin:4px 0 0; }
+
+      /* Fields */
+      .fields{ display:grid; grid-template-columns:1fr 1fr; gap: 30px; }
+      .field{ display:flex; flex-direction:column; gap:6px; }
+      .field.inline{ flex-direction:row; align-items:center; gap:10px; }
+      .field textarea{ resize:vertical; }
+      .field:has(textarea){ grid-column:1 / -1; } /* bio spans both columns */
+      .card h2{ margin:0 0 10px; line-height:1.3 }
+
+      label{ font-weight:600; }
+      input[type="text"],
+      input[type="email"],
+      input[type="url"],
+      input[type="password"],
+      input[type="file"],
+      select,
+      textarea{
+        width:100%;
+        border:1px solid #dcdcdc;
+        border-radius:8px;
+        padding:10px 12px;
+        font:inherit;
+        background:#fff;
+      }
+      input[type="file"]{ padding:8px; }
+      input:focus,
+      select:focus,
+      textarea:focus{
+        outline: 2px solid #cce3ff;
+        outline-offset: 1px;
+      }
+
+      /* Actions */
+      .actions{
+        position:sticky; bottom:0; background:#fff; border-top:1px solid #eaeaea;
+        display:flex; gap:12px; justify-content:flex-end; padding:12px; border-radius:12px;
+      }
+      .btn{
+        appearance:none; border:1px solid #dcdcdc; background:#f7f7f7; color:#141414;
+        padding:10px 14px; border-radius:10px; font-weight:600; cursor:pointer;
+      }
+      .btn:hover{ background:#efefef }
+      .btn.primary{
+        background:#141414; color:#fff; border-color:#141414;
+      }
+      .btn.primary:hover{ opacity:.9 }
+    </style>
+  </body>
+</html>
